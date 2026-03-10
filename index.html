@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Wiki Translator</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1a73e8;
+  --primary-dark: #1557b0;
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --text: #202124;
+  --text-secondary: #5f6368;
+  --border: #dadce0;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --radius: 12px;
+  --success: #34a853;
+  --error: #ea4335;
+  --warning: #fbbc04;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+header {
+  text-align: center;
+  padding: 32px 0 24px;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+header .subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.language-selector label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.language-selector select {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0 16px;
+  transition: box-shadow 0.2s;
+}
+
+.search-input-wrapper:focus-within {
+  box-shadow: var(--shadow-lg);
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.search-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+#search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: transparent;
+}
+
+#search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.clear-btn:hover {
+  background: var(--bg);
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+  z-index: 100;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: -4px;
+  border-top: 1px solid var(--border);
+}
+
+.suggestions li {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.1s;
+}
+
+.suggestions li:hover,
+.suggestions li.active {
+  background: #e8f0fe;
+}
+
+.suggestions li .suggestion-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.suggestions li .suggestion-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestions li .suggestion-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.result {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-success .result-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.result-success .result-badge {
+  background: #e6f4ea;
+  color: var(--success);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result-english {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.result-translation {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  word-break: break-word;
+}
+
+.result-lang-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.result-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+
+.result-link:hover {
+  background: #e8f0fe;
+}
+
+.result-link svg {
+  flex-shrink: 0;
+}
+
+.result-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-none {
+  text-align: center;
+  padding: 24px 20px;
+}
+
+.result-none .result-none-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.result-none h3 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.result-none p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.result-none .result-link {
+  margin-top: 12px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+@media (max-width: 360px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .result-translation {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 481px) {
+  #app {
+    padding-top: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Wiki Translator</h1>
+      <p class="subtitle">Translate proper nouns via Wikipedia</p>
+    </header>
+
+    <main>
+      <div class="language-selector">
+        <label for="target-lang">Translate to:</label>
+        <select id="target-lang"></select>
+      </div>
+
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search English Wikipedia..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+          <button id="clear-btn" class="clear-btn hidden" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <ul id="suggestions" class="suggestions hidden"></ul>
+      </div>
+
+      <div id="result" class="result hidden"></div>
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Looking up translation...</span>
+      </div>
+    </main>
+
+    <footer>
+      <p>Powered by the <a href="https://www.mediawiki.org/wiki/API:Main_page" target="_blank" rel="noopener">Wikipedia API</a></p>
+    </footer>
+  </div>
+
+  <script>
+const LANGUAGES = [
+  { code: 'tr', name: 'Turkish' },
+  { code: 'ar', name: 'Arabic' },
+  { code: 'zh', name: 'Chinese' },
+  { code: 'cs', name: 'Czech' },
+  { code: 'da', name: 'Danish' },
+  { code: 'nl', name: 'Dutch' },
+  { code: 'fi', name: 'Finnish' },
+  { code: 'fr', name: 'French' },
+  { code: 'de', name: 'German' },
+  { code: 'el', name: 'Greek' },
+  { code: 'he', name: 'Hebrew' },
+  { code: 'hi', name: 'Hindi' },
+  { code: 'hu', name: 'Hungarian' },
+  { code: 'id', name: 'Indonesian' },
+  { code: 'it', name: 'Italian' },
+  { code: 'ja', name: 'Japanese' },
+  { code: 'ko', name: 'Korean' },
+  { code: 'ms', name: 'Malay' },
+  { code: 'no', name: 'Norwegian' },
+  { code: 'fa', name: 'Persian' },
+  { code: 'pl', name: 'Polish' },
+  { code: 'pt', name: 'Portuguese' },
+  { code: 'ro', name: 'Romanian' },
+  { code: 'ru', name: 'Russian' },
+  { code: 'es', name: 'Spanish' },
+  { code: 'sv', name: 'Swedish' },
+  { code: 'th', name: 'Thai' },
+  { code: 'uk', name: 'Ukrainian' },
+  { code: 'ur', name: 'Urdu' },
+  { code: 'vi', name: 'Vietnamese' },
+];
+
+const searchInput = document.getElementById('search-input');
+const suggestionsEl = document.getElementById('suggestions');
+const resultEl = document.getElementById('result');
+const loadingEl = document.getElementById('loading');
+const targetLangSelect = document.getElementById('target-lang');
+const clearBtn = document.getElementById('clear-btn');
+
+let debounceTimer = null;
+let activeIndex = -1;
+let currentSuggestions = [];
+let abortController = null;
+
+function initLanguageSelector() {
+  LANGUAGES.forEach(lang => {
+    const opt = document.createElement('option');
+    opt.value = lang.code;
+    opt.textContent = lang.name + ' (' + lang.code + ')';
+    targetLangSelect.appendChild(opt);
+  });
+  const saved = localStorage.getItem('wiki-translator-lang');
+  if (saved && LANGUAGES.some(l => l.code === saved)) {
+    targetLangSelect.value = saved;
+  }
+  targetLangSelect.addEventListener('change', () => {
+    localStorage.setItem('wiki-translator-lang', targetLangSelect.value);
+  });
+}
+
+async function fetchSuggestions(query) {
+  if (abortController) abortController.abort();
+  abortController = new AbortController();
+  const url = new URL('https://en.wikipedia.org/w/api.php');
+  url.searchParams.set('action', 'opensearch');
+  url.searchParams.set('search', query);
+  url.searchParams.set('limit', '6');
+  url.searchParams.set('namespace', '0');
+  url.searchParams.set('format', 'json');
+  url.searchParams.set('origin', '*');
+  const resp = await fetch(url, { signal: abortController.signal });
+  const data = await resp.json();
+  const titles = data[1] || [];
+  const descriptions = data[2] || [];
+  return titles.map((title, i) => ({
+    title,
+    description: descriptions[i] || '',
+  }));
+}
+
+async function fetchTranslation(title, targetLang) {
+  const url = new URL('https://en.wikipedia.org/w/api.php');
+  url.searchParams.set('action', 'query');
+  url.searchParams.set('titles', title);
+  url.searchParams.set('prop', 'langlinks');
+  url.searchParams.set('lllang', targetLang);
+  url.searchParams.set('lllimit', '1');
+  url.searchParams.set('format', 'json');
+  url.searchParams.set('origin', '*');
+  const resp = await fetch(url);
+  const data = await resp.json();
+  const pages = data.query.pages;
+  const pageId = Object.keys(pages)[0];
+  if (pageId === '-1') {
+    return { found: false, reason: 'no-article' };
+  }
+  const page = pages[pageId];
+  const langlinks = page.langlinks;
+  if (!langlinks || langlinks.length === 0) {
+    return {
+      found: false,
+      reason: 'no-translation',
+      englishTitle: page.title,
+      englishUrl: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title),
+    };
+  }
+  const translated = langlinks[0]['*'];
+  return {
+    found: true,
+    englishTitle: page.title,
+    translatedTitle: translated,
+    englishUrl: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title),
+    translatedUrl: 'https://' + targetLang + '.wikipedia.org/wiki/' + encodeURIComponent(translated),
+    langCode: targetLang,
+  };
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showSuggestions(suggestions) {
+  currentSuggestions = suggestions;
+  activeIndex = -1;
+  if (suggestions.length === 0) {
+    suggestionsEl.classList.add('hidden');
+    return;
+  }
+  suggestionsEl.innerHTML = suggestions.map((s, i) =>
+    '<li data-index="' + i + '" role="option">' +
+      '<svg class="suggestion-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">' +
+        '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+      '</svg>' +
+      '<span class="suggestion-text">' + escapeHtml(s.title) + '</span>' +
+      (s.description ? '<span class="suggestion-desc">' + escapeHtml(s.description) + '</span>' : '') +
+    '</li>'
+  ).join('');
+  suggestionsEl.classList.remove('hidden');
+  suggestionsEl.querySelectorAll('li').forEach(li => {
+    li.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      selectSuggestion(parseInt(li.dataset.index));
+    });
+  });
+}
+
+function hideSuggestions() {
+  suggestionsEl.classList.add('hidden');
+  currentSuggestions = [];
+  activeIndex = -1;
+}
+
+function selectSuggestion(index) {
+  const suggestion = currentSuggestions[index];
+  if (!suggestion) return;
+  searchInput.value = suggestion.title;
+  hideSuggestions();
+  updateClearButton();
+  performTranslation(suggestion.title);
+}
+
+function showLoading() {
+  loadingEl.classList.remove('hidden');
+  resultEl.classList.add('hidden');
+}
+
+function hideLoading() {
+  loadingEl.classList.add('hidden');
+}
+
+function showResult(data) {
+  hideLoading();
+  resultEl.classList.remove('hidden');
+  const langName = LANGUAGES.find(l => l.code === targetLangSelect.value)?.name || targetLangSelect.value;
+  if (data.found) {
+    resultEl.innerHTML =
+      '<div class="result-success">' +
+        '<div class="result-header"><span class="result-badge">Found</span></div>' +
+        '<div class="result-english">' + escapeHtml(data.englishTitle) + ' in ' + escapeHtml(langName) + ':</div>' +
+        '<div class="result-translation">' + escapeHtml(data.translatedTitle) + '</div>' +
+        '<div class="result-links">' +
+          '<a class="result-link" href="' + escapeHtml(data.englishUrl) + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+            '<span>English Wikipedia</span>' +
+          '</a>' +
+          '<a class="result-link" href="' + escapeHtml(data.translatedUrl) + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+            '<span>' + escapeHtml(langName) + ' Wikipedia</span>' +
+          '</a>' +
+        '</div>' +
+      '</div>';
+  } else if (data.reason === 'no-translation') {
+    resultEl.innerHTML =
+      '<div class="result-none">' +
+        '<div class="result-none-icon">&#x1F50D;</div>' +
+        '<h3>No ' + escapeHtml(langName) + ' page found</h3>' +
+        '<p>The English Wikipedia article for <strong>' + escapeHtml(data.englishTitle) + '</strong> exists, but no ' + escapeHtml(langName) + ' version is available.</p>' +
+        '<a class="result-link" href="' + escapeHtml(data.englishUrl) + '" target="_blank" rel="noopener">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+          '<span>View English Wikipedia page</span>' +
+        '</a>' +
+      '</div>';
+  } else {
+    resultEl.innerHTML =
+      '<div class="result-none">' +
+        '<div class="result-none-icon">&#x2753;</div>' +
+        '<h3>No article found</h3>' +
+        '<p>No English Wikipedia article was found for that search term. Try a different spelling or term.</p>' +
+      '</div>';
+  }
+}
+
+function showError(message) {
+  hideLoading();
+  resultEl.classList.remove('hidden');
+  resultEl.innerHTML =
+    '<div class="result-none">' +
+      '<div class="result-none-icon">&#x26A0;</div>' +
+      '<h3>Something went wrong</h3>' +
+      '<p>' + escapeHtml(message) + '</p>' +
+    '</div>';
+}
+
+function updateClearButton() {
+  clearBtn.classList.toggle('hidden', searchInput.value.length === 0);
+}
+
+async function performTranslation(title) {
+  showLoading();
+  try {
+    const targetLang = targetLangSelect.value;
+    const data = await fetchTranslation(title, targetLang);
+    showResult(data);
+  } catch (err) {
+    if (err.name !== 'AbortError') {
+      showError('Could not reach Wikipedia. Check your connection and try again.');
+    }
+  }
+}
+
+searchInput.addEventListener('input', () => {
+  updateClearButton();
+  const query = searchInput.value.trim();
+  clearTimeout(debounceTimer);
+  if (query.length < 2) {
+    hideSuggestions();
+    return;
+  }
+  debounceTimer = setTimeout(async () => {
+    try {
+      const suggestions = await fetchSuggestions(query);
+      if (searchInput.value.trim() === query) {
+        showSuggestions(suggestions);
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        hideSuggestions();
+      }
+    }
+  }, 250);
+});
+
+searchInput.addEventListener('keydown', (e) => {
+  if (!currentSuggestions.length) {
+    if (e.key === 'Enter') {
+      const query = searchInput.value.trim();
+      if (query) {
+        hideSuggestions();
+        performTranslation(query);
+      }
+    }
+    return;
+  }
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    activeIndex = Math.min(activeIndex + 1, currentSuggestions.length - 1);
+    updateActiveSuggestion();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    activeIndex = Math.max(activeIndex - 1, -1);
+    updateActiveSuggestion();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (activeIndex >= 0) {
+      selectSuggestion(activeIndex);
+    } else {
+      const query = searchInput.value.trim();
+      if (query) {
+        hideSuggestions();
+        performTranslation(query);
+      }
+    }
+  } else if (e.key === 'Escape') {
+    hideSuggestions();
+  }
+});
+
+function updateActiveSuggestion() {
+  suggestionsEl.querySelectorAll('li').forEach((li, i) => {
+    li.classList.toggle('active', i === activeIndex);
+  });
+}
+
+searchInput.addEventListener('blur', () => {
+  setTimeout(hideSuggestions, 150);
+});
+
+searchInput.addEventListener('focus', () => {
+  if (currentSuggestions.length > 0) {
+    suggestionsEl.classList.remove('hidden');
+  }
+});
+
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  updateClearButton();
+  hideSuggestions();
+  resultEl.classList.add('hidden');
+  searchInput.focus();
+});
+
+initLanguageSelector();
+searchInput.focus();
+  </script>
+</body>
+</html>
