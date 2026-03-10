@@ -6,6 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Wiki Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
 * {
   margin: 0;
@@ -14,19 +17,20 @@
 }
 
 :root {
-  --primary: #1a73e8;
-  --primary-dark: #1557b0;
-  --bg: #f8f9fa;
-  --surface: #ffffff;
-  --text: #202124;
-  --text-secondary: #5f6368;
-  --border: #dadce0;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --primary: #b45309;
+  --primary-dark: #92400e;
+  --primary-light: #f6e8d0;
+  --bg: #f5f0e8;
+  --surface: #fffdf7;
+  --text: #3c2415;
+  --text-secondary: #8b7355;
+  --border: #d4c5a9;
+  --shadow: 0 1px 3px rgba(60, 36, 21, 0.08), 0 1px 2px rgba(60, 36, 21, 0.05);
+  --shadow-lg: 0 4px 14px rgba(60, 36, 21, 0.1);
   --radius: 12px;
-  --success: #34a853;
-  --error: #ea4335;
-  --warning: #fbbc04;
+  --success: #6b8f3c;
+  --error: #c44536;
+  --warning: #d4930a;
 }
 
 html {
@@ -35,7 +39,7 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100dvh;
@@ -57,16 +61,19 @@ header {
 }
 
 header h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 800;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 header .subtitle {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: 6px;
+  font-weight: 300;
+  font-style: italic;
 }
 
 main {
@@ -84,11 +91,12 @@ main {
   padding: 12px 16px;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 .language-selector label {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -98,13 +106,14 @@ main {
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  font-family: 'Merriweather', Georgia, serif;
   color: var(--text);
   background: var(--bg);
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b7355' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 32px;
@@ -121,13 +130,13 @@ main {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 0 16px;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  border: 1px solid var(--border);
 }
 
 .search-input-wrapper:focus-within {
   box-shadow: var(--shadow-lg);
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
+  border-color: var(--primary);
 }
 
 .search-icon {
@@ -140,13 +149,16 @@ main {
   border: none;
   outline: none;
   padding: 14px 12px;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-family: 'Merriweather', Georgia, serif;
   color: var(--text);
   background: transparent;
 }
 
 #search-input::placeholder {
   color: var(--text-secondary);
+  font-style: italic;
+  font-weight: 300;
 }
 
 .clear-btn {
@@ -163,7 +175,7 @@ main {
 }
 
 .clear-btn:hover {
-  background: var(--bg);
+  background: var(--primary-light);
 }
 
 .suggestions {
@@ -179,13 +191,14 @@ main {
   max-height: 280px;
   overflow-y: auto;
   margin-top: -4px;
+  border: 1px solid var(--border);
   border-top: 1px solid var(--border);
 }
 
 .suggestions li {
   padding: 12px 16px;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -194,7 +207,7 @@ main {
 
 .suggestions li:hover,
 .suggestions li.active {
-  background: #e8f0fe;
+  background: var(--primary-light);
 }
 
 .suggestions li .suggestion-icon {
@@ -210,31 +223,43 @@ main {
 }
 
 .suggestions li .suggestion-desc {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 200px;
+  font-style: italic;
 }
 
+/* Result Card */
 .result {
   background: var(--surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
-  animation: slideUp 0.25s ease-out;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
 }
 
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.result-accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), #d4930a);
+}
+
+.result-body {
+  padding: 20px;
 }
 
 .result-success .result-header {
@@ -245,34 +270,69 @@ main {
 }
 
 .result-success .result-badge {
-  background: #e6f4ea;
+  background: #eaf2dc;
   color: var(--success);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   padding: 4px 10px;
   border-radius: 20px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .result-english {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+/* Content row: image + title side by side */
+.result-content-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.result-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.result-content-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .result-translation {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--text);
-  margin-bottom: 16px;
   word-break: break-word;
+  line-height: 1.2;
+}
+
+.result-extract {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 16px;
+  font-weight: 300;
 }
 
 .result-lang-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
   margin-bottom: 12px;
+  font-style: italic;
 }
 
 .result-links {
@@ -290,12 +350,24 @@ main {
   border-radius: 8px;
   text-decoration: none;
   color: var(--primary);
-  font-size: 0.9rem;
-  transition: background 0.15s;
+  font-size: 0.85rem;
+  transition: background 0.15s, color 0.15s;
+  border: 1px solid transparent;
 }
 
 .result-link:hover {
-  background: #e8f0fe;
+  background: var(--primary-light);
+  border-color: var(--border);
+}
+
+.result-link.result-link-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary-dark);
+}
+
+.result-link.result-link-primary:hover {
+  background: var(--primary-dark);
 }
 
 .result-link svg {
@@ -320,15 +392,17 @@ main {
 }
 
 .result-none h3 {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.1rem;
   color: var(--text);
   margin-bottom: 8px;
 }
 
 .result-none p {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.6;
+  font-weight: 300;
 }
 
 .result-none .result-link {
@@ -344,7 +418,8 @@ main {
   gap: 12px;
   padding: 20px;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 .spinner {
@@ -367,8 +442,9 @@ main {
 footer {
   text-align: center;
   padding: 24px 0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
+  font-style: italic;
 }
 
 footer a {
@@ -376,12 +452,20 @@ footer a {
   text-decoration: none;
 }
 
+footer a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 360px) {
   header h1 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
   .result-translation {
     font-size: 1.4rem;
+  }
+  .result-image {
+    width: 80px;
+    height: 80px;
   }
 }
 
@@ -489,17 +573,17 @@ let currentSuggestions = [];
 let abortController = null;
 
 function initLanguageSelector() {
-  LANGUAGES.forEach(lang => {
-    const opt = document.createElement('option');
+  LANGUAGES.forEach(function(lang) {
+    var opt = document.createElement('option');
     opt.value = lang.code;
     opt.textContent = lang.name + ' (' + lang.code + ')';
     targetLangSelect.appendChild(opt);
   });
-  const saved = localStorage.getItem('wiki-translator-lang');
-  if (saved && LANGUAGES.some(l => l.code === saved)) {
+  var saved = localStorage.getItem('wiki-translator-lang');
+  if (saved && LANGUAGES.some(function(l) { return l.code === saved; })) {
     targetLangSelect.value = saved;
   }
-  targetLangSelect.addEventListener('change', () => {
+  targetLangSelect.addEventListener('change', function() {
     localStorage.setItem('wiki-translator-lang', targetLangSelect.value);
   });
 }
@@ -507,50 +591,58 @@ function initLanguageSelector() {
 async function fetchSuggestions(query) {
   if (abortController) abortController.abort();
   abortController = new AbortController();
-  const url = new URL('https://en.wikipedia.org/w/api.php');
+  var url = new URL('https://en.wikipedia.org/w/api.php');
   url.searchParams.set('action', 'opensearch');
   url.searchParams.set('search', query);
   url.searchParams.set('limit', '6');
   url.searchParams.set('namespace', '0');
   url.searchParams.set('format', 'json');
   url.searchParams.set('origin', '*');
-  const resp = await fetch(url, { signal: abortController.signal });
-  const data = await resp.json();
-  const titles = data[1] || [];
-  const descriptions = data[2] || [];
-  return titles.map((title, i) => ({
-    title,
-    description: descriptions[i] || '',
-  }));
+  var resp = await fetch(url, { signal: abortController.signal });
+  var data = await resp.json();
+  var titles = data[1] || [];
+  var descriptions = data[2] || [];
+  return titles.map(function(title, i) {
+    return {
+      title: title,
+      description: descriptions[i] || '',
+    };
+  });
 }
 
 async function fetchTranslation(title, targetLang) {
-  const url = new URL('https://en.wikipedia.org/w/api.php');
+  var url = new URL('https://en.wikipedia.org/w/api.php');
   url.searchParams.set('action', 'query');
   url.searchParams.set('titles', title);
-  url.searchParams.set('prop', 'langlinks');
+  url.searchParams.set('prop', 'langlinks|extracts|pageimages');
   url.searchParams.set('lllang', targetLang);
   url.searchParams.set('lllimit', '1');
+  url.searchParams.set('exintro', 'true');
+  url.searchParams.set('explaintext', 'true');
+  url.searchParams.set('exsentences', '3');
+  url.searchParams.set('pithumbsize', '300');
   url.searchParams.set('format', 'json');
+  url.searchParams.set('formatversion', '2');
   url.searchParams.set('origin', '*');
-  const resp = await fetch(url);
-  const data = await resp.json();
-  const pages = data.query.pages;
-  const pageId = Object.keys(pages)[0];
-  if (pageId === '-1') {
+  var resp = await fetch(url);
+  var data = await resp.json();
+  var pages = data.query.pages;
+  var page = pages[0];
+  if (!page || page.missing) {
     return { found: false, reason: 'no-article' };
   }
-  const page = pages[pageId];
-  const langlinks = page.langlinks;
+  var langlinks = page.langlinks;
   if (!langlinks || langlinks.length === 0) {
     return {
       found: false,
       reason: 'no-translation',
       englishTitle: page.title,
       englishUrl: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title),
+      englishExtract: page.extract || '',
+      englishImage: page.thumbnail ? page.thumbnail.source : null,
     };
   }
-  const translated = langlinks[0]['*'];
+  var translated = langlinks[0].title;
   return {
     found: true,
     englishTitle: page.title,
@@ -558,11 +650,42 @@ async function fetchTranslation(title, targetLang) {
     englishUrl: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title),
     translatedUrl: 'https://' + targetLang + '.wikipedia.org/wiki/' + encodeURIComponent(translated),
     langCode: targetLang,
+    englishExtract: page.extract || '',
+    englishImage: page.thumbnail ? page.thumbnail.source : null,
   };
 }
 
+async function fetchTargetContent(translatedTitle, langCode) {
+  try {
+    var url = new URL('https://' + langCode + '.wikipedia.org/w/api.php');
+    url.searchParams.set('action', 'query');
+    url.searchParams.set('titles', translatedTitle);
+    url.searchParams.set('prop', 'extracts|pageimages');
+    url.searchParams.set('exintro', 'true');
+    url.searchParams.set('explaintext', 'true');
+    url.searchParams.set('exsentences', '3');
+    url.searchParams.set('pithumbsize', '300');
+    url.searchParams.set('format', 'json');
+    url.searchParams.set('formatversion', '2');
+    url.searchParams.set('origin', '*');
+    var resp = await fetch(url);
+    var data = await resp.json();
+    var pages = data.query.pages;
+    var page = pages[0];
+    if (!page || page.missing) {
+      return { extract: '', image: null };
+    }
+    return {
+      extract: page.extract || '',
+      image: page.thumbnail ? page.thumbnail.source : null,
+    };
+  } catch (err) {
+    return { extract: '', image: null };
+  }
+}
+
 function escapeHtml(str) {
-  const div = document.createElement('div');
+  var div = document.createElement('div');
   div.textContent = str;
   return div.innerHTML;
 }
@@ -574,18 +697,18 @@ function showSuggestions(suggestions) {
     suggestionsEl.classList.add('hidden');
     return;
   }
-  suggestionsEl.innerHTML = suggestions.map((s, i) =>
-    '<li data-index="' + i + '" role="option">' +
+  suggestionsEl.innerHTML = suggestions.map(function(s, i) {
+    return '<li data-index="' + i + '" role="option">' +
       '<svg class="suggestion-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">' +
         '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
       '</svg>' +
       '<span class="suggestion-text">' + escapeHtml(s.title) + '</span>' +
       (s.description ? '<span class="suggestion-desc">' + escapeHtml(s.description) + '</span>' : '') +
-    '</li>'
-  ).join('');
+    '</li>';
+  }).join('');
   suggestionsEl.classList.remove('hidden');
-  suggestionsEl.querySelectorAll('li').forEach(li => {
-    li.addEventListener('mousedown', (e) => {
+  suggestionsEl.querySelectorAll('li').forEach(function(li) {
+    li.addEventListener('mousedown', function(e) {
       e.preventDefault();
       selectSuggestion(parseInt(li.dataset.index));
     });
@@ -599,7 +722,7 @@ function hideSuggestions() {
 }
 
 function selectSuggestion(index) {
-  const suggestion = currentSuggestions[index];
+  var suggestion = currentSuggestions[index];
   if (!suggestion) return;
   searchInput.value = suggestion.title;
   hideSuggestions();
@@ -616,44 +739,88 @@ function hideLoading() {
   loadingEl.classList.add('hidden');
 }
 
+function truncateExtract(text, maxLen) {
+  if (!text) return '';
+  if (text.length <= maxLen) return text;
+  var truncated = text.substring(0, maxLen);
+  var lastPeriod = truncated.lastIndexOf('.');
+  if (lastPeriod > maxLen * 0.5) {
+    return truncated.substring(0, lastPeriod + 1);
+  }
+  return truncated.trim() + '...';
+}
+
 function showResult(data) {
   hideLoading();
   resultEl.classList.remove('hidden');
-  const langName = LANGUAGES.find(l => l.code === targetLangSelect.value)?.name || targetLangSelect.value;
+  var langName = '';
+  var match = LANGUAGES.find(function(l) { return l.code === targetLangSelect.value; });
+  langName = match ? match.name : targetLangSelect.value;
+
   if (data.found) {
+    var imageHtml = '';
+    var imageSource = data.targetImage || data.englishImage;
+    if (imageSource) {
+      imageHtml = '<img class="result-image" src="' + escapeHtml(imageSource) + '" alt="' + escapeHtml(data.translatedTitle) + '" onerror="this.style.display=\'none\'">';
+    }
+
+    var extractText = data.targetExtract || data.englishExtract || '';
+    extractText = truncateExtract(extractText, 300);
+    var extractHtml = extractText ? '<div class="result-extract">' + escapeHtml(extractText) + '</div>' : '';
+
     resultEl.innerHTML =
       '<div class="result-success">' +
-        '<div class="result-header"><span class="result-badge">Found</span></div>' +
-        '<div class="result-english">' + escapeHtml(data.englishTitle) + ' in ' + escapeHtml(langName) + ':</div>' +
-        '<div class="result-translation">' + escapeHtml(data.translatedTitle) + '</div>' +
-        '<div class="result-links">' +
-          '<a class="result-link" href="' + escapeHtml(data.englishUrl) + '" target="_blank" rel="noopener">' +
-            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
-            '<span>English Wikipedia</span>' +
-          '</a>' +
-          '<a class="result-link" href="' + escapeHtml(data.translatedUrl) + '" target="_blank" rel="noopener">' +
-            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
-            '<span>' + escapeHtml(langName) + ' Wikipedia</span>' +
-          '</a>' +
+        '<div class="result-accent"></div>' +
+        '<div class="result-body">' +
+          '<div class="result-header"><span class="result-badge">Found</span></div>' +
+          '<div class="result-english">' + escapeHtml(data.englishTitle) + ' in ' + escapeHtml(langName) + ':</div>' +
+          '<div class="result-content-row">' +
+            imageHtml +
+            '<div class="result-content-text">' +
+              '<div class="result-translation">' + escapeHtml(data.translatedTitle) + '</div>' +
+            '</div>' +
+          '</div>' +
+          extractHtml +
+          '<div class="result-links">' +
+            '<a class="result-link result-link-primary" href="' + escapeHtml(data.translatedUrl) + '" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+              '<span>' + escapeHtml(langName) + ' Wikipedia</span>' +
+            '</a>' +
+            '<a class="result-link" href="' + escapeHtml(data.englishUrl) + '" target="_blank" rel="noopener">' +
+              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+              '<span>English Wikipedia</span>' +
+            '</a>' +
+          '</div>' +
         '</div>' +
       '</div>';
   } else if (data.reason === 'no-translation') {
+    var noTransImageHtml = '';
+    if (data.englishImage) {
+      noTransImageHtml = '<img class="result-image" src="' + escapeHtml(data.englishImage) + '" alt="' + escapeHtml(data.englishTitle) + '" onerror="this.style.display=\'none\'" style="margin: 0 auto 12px; display: block;">';
+    }
     resultEl.innerHTML =
       '<div class="result-none">' +
-        '<div class="result-none-icon">&#x1F50D;</div>' +
-        '<h3>No ' + escapeHtml(langName) + ' page found</h3>' +
-        '<p>The English Wikipedia article for <strong>' + escapeHtml(data.englishTitle) + '</strong> exists, but no ' + escapeHtml(langName) + ' version is available.</p>' +
-        '<a class="result-link" href="' + escapeHtml(data.englishUrl) + '" target="_blank" rel="noopener">' +
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
-          '<span>View English Wikipedia page</span>' +
-        '</a>' +
+        '<div class="result-accent"></div>' +
+        '<div style="padding: 24px 20px;">' +
+          '<div class="result-none-icon">&#x1F50D;</div>' +
+          noTransImageHtml +
+          '<h3>No ' + escapeHtml(langName) + ' page found</h3>' +
+          '<p>The English Wikipedia article for <strong>' + escapeHtml(data.englishTitle) + '</strong> exists, but no ' + escapeHtml(langName) + ' version is available.</p>' +
+          '<a class="result-link" href="' + escapeHtml(data.englishUrl) + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+            '<span>View English Wikipedia page</span>' +
+          '</a>' +
+        '</div>' +
       '</div>';
   } else {
     resultEl.innerHTML =
       '<div class="result-none">' +
-        '<div class="result-none-icon">&#x2753;</div>' +
-        '<h3>No article found</h3>' +
-        '<p>No English Wikipedia article was found for that search term. Try a different spelling or term.</p>' +
+        '<div class="result-accent"></div>' +
+        '<div style="padding: 24px 20px;">' +
+          '<div class="result-none-icon">&#x2753;</div>' +
+          '<h3>No article found</h3>' +
+          '<p>No English Wikipedia article was found for that search term. Try a different spelling or term.</p>' +
+        '</div>' +
       '</div>';
   }
 }
@@ -663,9 +830,12 @@ function showError(message) {
   resultEl.classList.remove('hidden');
   resultEl.innerHTML =
     '<div class="result-none">' +
-      '<div class="result-none-icon">&#x26A0;</div>' +
-      '<h3>Something went wrong</h3>' +
-      '<p>' + escapeHtml(message) + '</p>' +
+      '<div class="result-accent"></div>' +
+      '<div style="padding: 24px 20px;">' +
+        '<div class="result-none-icon">&#x26A0;</div>' +
+        '<h3>Something went wrong</h3>' +
+        '<p>' + escapeHtml(message) + '</p>' +
+      '</div>' +
     '</div>';
 }
 
@@ -676,8 +846,15 @@ function updateClearButton() {
 async function performTranslation(title) {
   showLoading();
   try {
-    const targetLang = targetLangSelect.value;
-    const data = await fetchTranslation(title, targetLang);
+    var targetLang = targetLangSelect.value;
+    var data = await fetchTranslation(title, targetLang);
+
+    if (data.found) {
+      var targetContent = await fetchTargetContent(data.translatedTitle, targetLang);
+      data.targetExtract = targetContent.extract;
+      data.targetImage = targetContent.image;
+    }
+
     showResult(data);
   } catch (err) {
     if (err.name !== 'AbortError') {
@@ -686,17 +863,17 @@ async function performTranslation(title) {
   }
 }
 
-searchInput.addEventListener('input', () => {
+searchInput.addEventListener('input', function() {
   updateClearButton();
-  const query = searchInput.value.trim();
+  var query = searchInput.value.trim();
   clearTimeout(debounceTimer);
   if (query.length < 2) {
     hideSuggestions();
     return;
   }
-  debounceTimer = setTimeout(async () => {
+  debounceTimer = setTimeout(async function() {
     try {
-      const suggestions = await fetchSuggestions(query);
+      var suggestions = await fetchSuggestions(query);
       if (searchInput.value.trim() === query) {
         showSuggestions(suggestions);
       }
@@ -708,10 +885,10 @@ searchInput.addEventListener('input', () => {
   }, 250);
 });
 
-searchInput.addEventListener('keydown', (e) => {
+searchInput.addEventListener('keydown', function(e) {
   if (!currentSuggestions.length) {
     if (e.key === 'Enter') {
-      const query = searchInput.value.trim();
+      var query = searchInput.value.trim();
       if (query) {
         hideSuggestions();
         performTranslation(query);
@@ -732,7 +909,7 @@ searchInput.addEventListener('keydown', (e) => {
     if (activeIndex >= 0) {
       selectSuggestion(activeIndex);
     } else {
-      const query = searchInput.value.trim();
+      var query = searchInput.value.trim();
       if (query) {
         hideSuggestions();
         performTranslation(query);
@@ -744,22 +921,22 @@ searchInput.addEventListener('keydown', (e) => {
 });
 
 function updateActiveSuggestion() {
-  suggestionsEl.querySelectorAll('li').forEach((li, i) => {
+  suggestionsEl.querySelectorAll('li').forEach(function(li, i) {
     li.classList.toggle('active', i === activeIndex);
   });
 }
 
-searchInput.addEventListener('blur', () => {
+searchInput.addEventListener('blur', function() {
   setTimeout(hideSuggestions, 150);
 });
 
-searchInput.addEventListener('focus', () => {
+searchInput.addEventListener('focus', function() {
   if (currentSuggestions.length > 0) {
     suggestionsEl.classList.remove('hidden');
   }
 });
 
-clearBtn.addEventListener('click', () => {
+clearBtn.addEventListener('click', function() {
   searchInput.value = '';
   updateClearButton();
   hideSuggestions();
